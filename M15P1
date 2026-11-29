@@ -1,0 +1,26 @@
+#M15P1
+class Employee:
+    def __init__(self, first, last, pay):
+        self.first = first
+        self.last = last
+        self.pay = pay
+        self.email = first + "." + last + "@company.com"
+    def bonus(self, rate):
+        return rate * self.pay
+class Manager(Employee):
+    def __init__(self, first, last, pay):
+        super().__init__(first, last, pay)
+    def longTermBonus(self):
+        return self.pay * .40
+emp1 = Employee("Bruce", "Wayne", 85000.00)
+emp2 = Employee("Clark", "Kent", 90000.00)
+mgr1 = Manager("Diana", "Prince", 120000.00)
+mgr2 = Manager("Tony", "Stark", 150000.00)
+print(emp1.first, emp1.last + ": $" + format(emp1.pay, ",.2f"))
+print("Bonus: $" + format(emp1.bonus(.10), ",.2f"))
+print(emp2.first, emp2.last + ": $" + format(emp2.pay, ",.2f"))
+print("Bonus: $" + format(emp2.bonus(.10), ",.2f"))
+print(mgr1.first, mgr1.last + ": $" + format(mgr1.pay, ",.2f"))
+print("Long Term Bonus: $" + format(mgr1.longTermBonus(), ",.2f"))
+print(mgr2.first, mgr2.last + ": $" + format(mgr2.pay, ",.2f"))
+print("Long Term Bonus: $" + format(mgr2.longTermBonus(), ",.2f"))

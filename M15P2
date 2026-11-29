@@ -1,0 +1,35 @@
+#M15P2
+class Car:
+    def __init__(self, make, model, stickerPrice):
+        self.make = make
+        self.model = model
+        self.stickerPrice = stickerPrice
+    def discountPrice(self):
+        return self.stickerPrice * .90
+class Sportcar(Car):
+    def __init__(self, make, model, stickerPrice, wheels, engine, interior):
+        super().__init__(make, model, stickerPrice)
+        self.wheels = wheels
+        self.engine = engine
+        self.interior = interior
+    def updatedPrice(self):
+        price = self.discountPrice()
+        if self.wheels == "Y":
+            price += 1000
+        if self.engine == "Y":
+            price += 3000
+        if self.interior == "Y":
+            price += 2000
+        return price
+car1 = Car("Ford", "Pinto", 25000)
+car2 = Car("Chevrolet", "Caprice", 30000)
+sport1 = Sportcar("Ford", "Mustang", 45000, "Y", "N", "N")
+sport2 = Sportcar("Chevrolet", "Corvette", 70000, "N", "Y", "N")
+sport3 = Sportcar("Dodge", "Charger", 50000, "N", "N", "Y")
+sport4 = Sportcar("Porsche", "911", 120000, "Y", "Y", "Y")
+print(car1.make, car1.model + ": $" + format(car1.discountPrice(), ",.2f"))
+print(car2.make, car2.model + ": $" + format(car2.discountPrice(), ",.2f"))
+print(sport1.make, sport1.model + ": $" + format(sport1.updatedPrice(), ",.2f"))
+print(sport2.make, sport2.model + ": $" + format(sport2.updatedPrice(), ",.2f"))
+print(sport3.make, sport3.model + ": $" + format(sport3.updatedPrice(), ",.2f"))
+print(sport4.make, sport4.model + ": $" + format(sport4.updatedPrice(), ",.2f"))
