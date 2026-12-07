@@ -1,4 +1,3 @@
-#M15P2
 class Car:
     def __init__(self, make, model, stickerPrice):
         self.make = make
@@ -12,24 +11,47 @@ class Sportcar(Car):
         self.wheels = wheels
         self.engine = engine
         self.interior = interior
+    def SportWheels(self):
+        return 1000 if self.wheels == "Y" else 0
+    def SportEngine(self):
+        return 3000 if self.engine == "Y" else 0
+    def SportInterior(self):
+        return 2000 if self.interior == "Y" else 0
     def updatedPrice(self):
-        price = self.discountPrice()
-        if self.wheels == "Y":
-            price += 1000
-        if self.engine == "Y":
-            price += 3000
-        if self.interior == "Y":
-            price += 2000
-        return price
+        return self.discountPrice() + self.SportWheels() + self.SportEngine() + self.SportInterior()
 car1 = Car("Ford", "Pinto", 25000)
 car2 = Car("Chevrolet", "Caprice", 30000)
-sport1 = Sportcar("Ford", "Mustang", 45000, "Y", "N", "N")
-sport2 = Sportcar("Chevrolet", "Corvette", 70000, "N", "Y", "N")
-sport3 = Sportcar("Dodge", "Charger", 50000, "N", "N", "Y")
-sport4 = Sportcar("Porsche", "911", 120000, "Y", "Y", "Y")
+mustang1 = Sportcar("Ford", "Mustang", 45000, "N", "N", "N")
+mustang2 = Sportcar("Ford", "Mustang", 45000, "Y", "N", "N")
+mustang3 = Sportcar("Ford", "Mustang", 45000, "N", "Y", "N")
+mustang4 = Sportcar("Ford", "Mustang", 45000, "N", "N", "Y")
+mustang5 = Sportcar("Ford", "Mustang", 45000, "Y", "Y", "N")
+mustang6 = Sportcar("Ford", "Mustang", 45000, "Y", "N", "Y")
+mustang7 = Sportcar("Ford", "Mustang", 45000, "N", "Y", "Y")
+mustang8 = Sportcar("Ford", "Mustang", 45000, "Y", "Y", "Y")
+porsche1 = Sportcar("Porsche", "911", 120000, "N", "N", "N")
+porsche2 = Sportcar("Porsche", "911", 120000, "Y", "N", "N")
+porsche3 = Sportcar("Porsche", "911", 120000, "N", "Y", "N")
+porsche4 = Sportcar("Porsche", "911", 120000, "N", "N", "Y")
+porsche5 = Sportcar("Porsche", "911", 120000, "Y", "Y", "N")
+porsche6 = Sportcar("Porsche", "911", 120000, "Y", "N", "Y")
+porsche7 = Sportcar("Porsche", "911", 120000, "N", "Y", "Y")
+porsche8 = Sportcar("Porsche", "911", 120000, "Y", "Y", "Y")
 print(car1.make, car1.model + ": $" + format(car1.discountPrice(), ",.2f"))
 print(car2.make, car2.model + ": $" + format(car2.discountPrice(), ",.2f"))
-print(sport1.make, sport1.model + ": $" + format(sport1.updatedPrice(), ",.2f"))
-print(sport2.make, sport2.model + ": $" + format(sport2.updatedPrice(), ",.2f"))
-print(sport3.make, sport3.model + ": $" + format(sport3.updatedPrice(), ",.2f"))
-print(sport4.make, sport4.model + ": $" + format(sport4.updatedPrice(), ",.2f"))
+print(mustang1.make, mustang1.model, "(N,N,N): $" + format(mustang1.updatedPrice(), ",.2f"))
+print(mustang2.make, mustang2.model, "(Y,N,N): $" + format(mustang2.updatedPrice(), ",.2f"))
+print(mustang3.make, mustang3.model, "(N,Y,N): $" + format(mustang3.updatedPrice(), ",.2f"))
+print(mustang4.make, mustang4.model, "(N,N,Y): $" + format(mustang4.updatedPrice(), ",.2f"))
+print(mustang5.make, mustang5.model, "(Y,Y,N): $" + format(mustang5.updatedPrice(), ",.2f"))
+print(mustang6.make, mustang6.model, "(Y,N,Y): $" + format(mustang6.updatedPrice(), ",.2f"))
+print(mustang7.make, mustang7.model, "(N,Y,Y): $" + format(mustang7.updatedPrice(), ",.2f"))
+print(mustang8.make, mustang8.model, "(Y,Y,Y): $" + format(mustang8.updatedPrice(), ",.2f"))
+print(porsche1.make, porsche1.model, "(N,N,N): $" + format(porsche1.updatedPrice(), ",.2f"))
+print(porsche2.make, porsche2.model, "(Y,N,N): $" + format(porsche2.updatedPrice(), ",.2f"))
+print(porsche3.make, porsche3.model, "(N,Y,N): $" + format(porsche3.updatedPrice(), ",.2f"))
+print(porsche4.make, porsche4.model, "(N,N,Y): $" + format(porsche4.updatedPrice(), ",.2f"))
+print(porsche5.make, porsche5.model, "(Y,Y,N): $" + format(porsche5.updatedPrice(), ",.2f"))
+print(porsche6.make, porsche6.model, "(Y,N,Y): $" + format(porsche6.updatedPrice(), ",.2f"))
+print(porsche7.make, porsche7.model, "(N,Y,Y): $" + format(porsche7.updatedPrice(), ",.2f"))
+print(porsche8.make, porsche8.model, "(Y,Y,Y): $" + format(porsche8.updatedPrice(), ",.2f"))
